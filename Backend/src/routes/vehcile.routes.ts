@@ -1,27 +1,27 @@
 import { Router } from "express";
 import { isAuthenticated } from "../middlewares/auth.middleware.js";
 import {
-  registerVechile,
+  registerVehicle,
   getUserVehicles,
   getVehicleById,
   updateVehicleById
-} from "../controllers/vechile.controller.js";
+} from "../controllers/vehicle.controller.js";
 import upload from "../middlewares/upload.middleware.js";
 
-const vechileRouter = Router();
+const vehicleRouter = Router();
 
 /* -------- REGISTER VEHICLE -------- */
 // POST /api/vehicles
-vechileRouter.post("/", isAuthenticated, registerVechile);
+vehicleRouter.post("/", isAuthenticated, registerVehicle);
 
 /* -------- GET MY VEHICLES -------- */
 // GET /api/vehicles
-vechileRouter.get("/", isAuthenticated, getUserVehicles);
+vehicleRouter.get("/", isAuthenticated, getUserVehicles);
 
 /* -------- GET SINGLE VEHICLE -------- */
-vechileRouter.get("/:id", isAuthenticated, getVehicleById);
+vehicleRouter.get("/:id", isAuthenticated, getVehicleById);
 
 /* -------- UPDATE SINGLE VEHICLE -------- */
-vechileRouter.put("/:id", isAuthenticated, updateVehicleById);
+vehicleRouter.put("/:id", isAuthenticated, updateVehicleById);
 
-export default vechileRouter;
+export default vehicleRouter;

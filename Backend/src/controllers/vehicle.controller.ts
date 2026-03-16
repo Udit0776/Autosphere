@@ -1,11 +1,11 @@
 import { Response } from "express";
 import { AuthRequest } from "../types/auth.request.js";
-import Vechile from "../models/vechile.model.js";
+import Vehicle from "../models/vehicle.model.js";
 
 /* =========================
    REGISTER VECHILE
 ========================= */
-export const registerVechile = async (req: AuthRequest, res: Response) => {
+export const registerVehicle = async (req: AuthRequest, res: Response) => {
   try {
     const allowedFields = [
       "brand",
@@ -44,7 +44,7 @@ export const registerVechile = async (req: AuthRequest, res: Response) => {
       .trim();
 
     // 5️⃣ Check duplicate vehicle
-    const existingVehicle = await Vechile.findOne({
+    const existingVehicle = await Vehicle.findOne({
       registrationNumber: register.registrationNumber,
     });
 
@@ -55,7 +55,7 @@ export const registerVechile = async (req: AuthRequest, res: Response) => {
     }
 
     // 6️⃣ Create vehicle
-    const vehicle = await Vechile.create({
+    const vehicle = await Vehicle.create({
       userId: userId, // Fixed: schema uses 'userId', not 'user'
       ...register,
     });
@@ -84,7 +84,7 @@ export const getUserVehicles = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "Unauthorized" });
     }
 
-    const vehicles = await Vechile.find({ userId }).sort({ createdAt: -1 });
+    const vehicles = await Vehicle.find({ userId }).sort({ createdAt: -1 });
 
     return res.status(200).json({
       success: true,
@@ -109,7 +109,7 @@ export const getVehicleById = async (req: AuthRequest, res: Response) => {
       return res.status(401).json({ message: "Unauthorized" });
     }
 
-    const vehicle = await Vechile.findOne({ _id: id, userId });
+    const vehicle = await Vehicle.findOne({ _id: id, userId });
 
     if (!vehicle) {
       return res.status(404).json({ message: "Vehicle not found" });
@@ -167,7 +167,7 @@ export const updateVehicleById = async (
     }
 
     // Check ownership
-    const vehicle = await Vechile.findOne({
+    const vehicle = await Vehicle.findOne({
       _id: id,
       userId: userId, // Fixed: schema uses 'userId'
     });
@@ -178,7 +178,7 @@ export const updateVehicleById = async (
       });
     }
 
-    const updatedVehicle = await Vechile.findByIdAndUpdate(
+    const updatedVehicle = await Vehicle.findByIdAndUpdate(
       id,
       update,
       { new: true, runValidators: true }

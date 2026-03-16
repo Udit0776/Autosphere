@@ -7,7 +7,7 @@ import morgan from 'morgan';
 import { connectDb } from "./config/database.js";
 import authRouter from "./routes/auth.routes.js";
 import userRouter from "./routes/user.routes.js";
-import vechileRouter from "./routes/vechile.routes.js";
+import vehicleRouter from "./routes/vehcile.routes.js";
 
 const app: Application = express();
 const PORT: number = 3000;
@@ -29,7 +29,7 @@ app.use(cookieParser());
 // Routes
 app.use("/api/auth", authRouter);
 app.use("/api/user", userRouter);
-app.use("/api/vehicles", vechileRouter);
+app.use("/api/vehicles", vehicleRouter);
 
 connectDb().then(() => {
     console.log("Database connected successfully");
