@@ -1,0 +1,15 @@
+Message: connect ECONNREFUSED 127.0.0.1:3000
+Stack: Error: connect ECONNREFUSED 127.0.0.1:3000
+    at AxiosError.from (file:///D:/HARIOM/BtechFinalYearProject/Autosphere/Backend/node_modules/axios/lib/core/AxiosError.js:7:28)
+    at RedirectableRequest.handleRequestError (file:///D:/HARIOM/BtechFinalYearProject/Autosphere/Backend/node_modules/axios/lib/adapters/http.js:820:25)
+    at RedirectableRequest.emit (node:events:508:28)
+    at eventHandlers.<computed> (D:\HARIOM\BtechFinalYearProject\Autosphere\Backend\node_modules\follow-redirects\index.js:49:24)
+    at ClientRequest.emit (node:events:508:28)
+    at emitErrorEvent (node:_http_client:107:11)
+    at Socket.socketErrorListener (node:_http_client:574:5)
+    at Socket.emit (node:events:508:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at Axios.request (file:///D:/HARIOM/BtechFinalYearProject/Autosphere/Backend/node_modules/axios/lib/core/Axios.js:46:41)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async main (D:\HARIOM\BtechFinalYearProject\Autosphere\Backend\src\scripts\verify-vehicles.ts:13:5)

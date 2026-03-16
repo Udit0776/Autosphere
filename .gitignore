@@ -1,0 +1,10 @@
+# node_modules in both frontend and backend
+node_modules/
+**/node_modules/
+
+# Config and Env files
+.env
+*.env
+
+# Ignore the config directory
+Backend/src/config/
