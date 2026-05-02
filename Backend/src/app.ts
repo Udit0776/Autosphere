@@ -8,6 +8,7 @@ import { connectDb } from "./config/database.js";
 import authRouter from "./routes/auth.routes.js";
 import userRouter from "./routes/user.routes.js";
 import vehicleRouter from "./routes/vehcile.routes.js";
+import serviceRouter from "./routes/service.routes.js";
 
 const app: Application = express();
 const PORT: number = 3000;
@@ -30,6 +31,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRouter);
 app.use("/api/user", userRouter);
 app.use("/api/vehicles", vehicleRouter);
+app.use("/api/services", serviceRouter);
 
 connectDb().then(() => {
     console.log("Database connected successfully");

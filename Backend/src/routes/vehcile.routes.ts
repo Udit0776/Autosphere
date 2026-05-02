@@ -4,7 +4,8 @@ import {
   registerVehicle,
   getUserVehicles,
   getVehicleById,
-  updateVehicleById
+  updateVehicleById,
+  deleteVehicleById
 } from "../controllers/vehicle.controller.js";
 import upload from "../middlewares/upload.middleware.js";
 
@@ -23,5 +24,8 @@ vehicleRouter.get("/:id", isAuthenticated, getVehicleById);
 
 /* -------- UPDATE SINGLE VEHICLE -------- */
 vehicleRouter.put("/:id", isAuthenticated, updateVehicleById);
+
+/* -------- DELETE VEHICLE -------- */
+vehicleRouter.delete("/:id", isAuthenticated, deleteVehicleById);
 
 export default vehicleRouter;
